@@ -11,7 +11,7 @@ window.CHAPTERS.push(
   "<b>Docker Compose:</b> ملف <code>docker-compose.yml</code> بتعرّف فيه أكتر من Container (مثلاً تطبيق + قاعدة بيانات) وتشغلهم كلهم بأمر واحد: <code>docker compose up -d</code>.",
   "<b>أمان Docker (مقدمة):</b> استخدم Image صغيرة (alpine)، شغّل بمستخدم غير root (<code>USER node</code>)، ما تحطش أسرار جوه الـ Image، وما تستخدمش tag <code>latest</code> في الإنتاج. هنفحص الـ Images بـ Trivy في الفصل 10."
  ],
- video:{id:"3c-iBn73dDE", title:"Docker Tutorial for Beginners [FULL COURSE in 3 Hours]", channel:"TechWorld with Nana", note:"أحسن شرح مرئي. ثبّت Docker (أو استخدم Play with Docker) وطبق معاه. شغّله 360p لو النت ضعيف."},
+ video:{id:"3c-iBn73dDE", title:"Docker Tutorial for Beginners [FULL COURSE in 3 Hours]", channel:"TechWorld with Nana", note:"أحسن شرح مرئي. ثبّت Docker (أو استخدم Docker Playground على Killercoda) وطبق معاه. شغّله 360p لو النت ضعيف."},
  video2:{id:"fqMOX6JJhGo", title:"Docker Tutorial for Beginners - A Full DevOps Course on How to Run Applications in Containers", channel:"freeCodeCamp.org", note:"اختياري: كورس تاني فيه تطبيق عملي."},
  quick:[
   ["الفرق بين Image و Container:",["Image قالب، Container نسخة شغالة منه","هما نفس الحاجة","Container قالب، Image نسخة شغالة","Image بيشتغل على الـ GPU"],0,"Image للقراءة، وContainer بيتشغل منه."],
@@ -29,8 +29,8 @@ window.CHAPTERS.push(
   ["لو عايز تدخل جوه Container شغال لتجربة أوامر:",["docker exec -it ID sh","docker enter ID","docker open ID","docker ssh ID"],0,"exec بينفذ أمر جوه Container شغال."],
   ["أين بنخزن الـ Images عادة ونشاركها؟",["Registry زي Docker Hub","في Git","في /etc","في الـ RAM"],0,"Docker Hub أو GHCR أو ECR."]
  ],
- lab:{title:"Play with Docker (Docker في المتصفح) + Killercoda", url:"https://labs.play-with-docker.com/", cost:"مجاني (محتاج حساب Docker Hub مجاني). بديل: scenarios في killercoda.com",
-  steps:["افتح Play with Docker وسجل بحساب Docker Hub مجاني، واضغط Start ثم Add new instance.","نفذ <code>docker run -d -p 80:80 nginx</code> ثم افتح الـ Port 80 من الأعلى.","اعمل Dockerfile بسيط: FROM nginx + COPY index.html. ابنِه وشغّله.","جرب <code>docker logs</code> و <code>docker exec -it</code> وامسح الـ Container وابدأ واحد جديد.","اعمل Compose بسيط فيه nginx + redis."]},
+ lab:{title:"Docker Playground على Killercoda (Docker في المتصفح)", url:"https://killercoda.com/peakscale/course/playgrounds/containers", cost:"مجاني (محتاج تسجيل مجاني بـ GitHub أو Google أو Email). تمارين جاهزة: killercoda.com/docker/scenario/dockerfile-best-practices",
+  steps:["افتح الـ Docker Playground على Killercoda، سجل دخول مجاني (GitHub أو Google أو Email) واستنى البيئة تجهز (بتاخد دقيقة).","نفذ <code>docker run -d -p 80:80 nginx</code> ثم جرب <code>curl localhost:80</code> من الـ Terminal.","اعمل Dockerfile بسيط: FROM nginx + COPY index.html. ابنِه وشغّله.","جرب <code>docker logs</code> و <code>docker exec -it</code> وامسح الـ Container وابدأ واحد جديد.","اعمل Compose بسيط فيه nginx + redis."]},
  side:{title:"Side Quest 6: Dockerize تطبيق Node.js", why:"ده قلب مشروعك: تطبيق صغير وDockerfile احترافي.", steps:[
   "في الـ Repo اعمل فولدر <code>app</code> وجواه <code>package.json</code> و<code>server.js</code> (تطبيق Express فيه <code>/</code> و <code>/health</code>). الكود الجاهز تحت.",
   "اعمل <code>Dockerfile</code> و <code>.dockerignore</code> (فيه node_modules و .git).",
@@ -99,7 +99,7 @@ window.CHAPTERS.push(
   "<b>Pod:</b> أصغر وحدة، فيها Container أو أكتر. <b>Deployment:</b> بيقول \"عايز 3 نسخ من التطبيق ده\" وK8s بيحافظ على العدد ده ويعمل Updates تدريجية. <b>Service:</b> عنوان ثابت للوصول للـ Pods (لأن الـ Pods بتتغير). <b>Namespace:</b> تقسيم منطقي. <b>ConfigMap/Secret:</b> إعدادات وأسرار.",
   "<b>kubectl</b> هي أداة سطر الأوامر: <code>kubectl get pods</code> · <code>kubectl apply -f file.yaml</code> · <code>kubectl describe pod NAME</code> · <code>kubectl logs NAME</code> · <code>kubectl delete -f file.yaml</code> · <code>kubectl scale deployment app --replicas=3</code>.",
   "<b>Declarative:</b> إنت مش بتقول \"شغّل\"، إنت بتكتب الحالة المطلوبة في YAML وK8s بيوصل لها. <b>Self-healing:</b> امسح Pod وهتشوف Deployment بيرجّعه.",
-  "<b>للتجربة محليًا:</b> <b>minikube</b> أو <b>kind</b> (محتاجين Docker)، أو بدون تثبيت: Killercoda و Play with Kubernetes في المتصفح.",
+  "<b>للتجربة محليًا:</b> <b>minikube</b> أو <b>kind</b> (محتاجين Docker)، أو بدون تثبيت: Killercoda Kubernetes Playground في المتصفح.",
   "<b>أمان K8s (مقدمة):</b> لا تشغّل Containers كـ root (<code>runAsNonRoot: true</code>)، حدّد الـ Resources (<code>limits</code>)، لا تحط Secrets في YAML عادي في Git، واستخدم Namespaces. هنكمل في فصل الأمان."
  ],
  video:{id:"X48VuDVv0do", title:"Kubernetes Tutorial for Beginners [FULL COURSE in 4 Hours]", channel:"TechWorld with Nana", note:"الكورس الأشهر. مش لازم تخلصه في يوم، قسّمه على يومين."},
@@ -119,7 +119,7 @@ window.CHAPTERS.push(
   ["ليه ما نحطش Secrets عادية في Git؟",["لأن أي حد يقدر يقراها (Base64 مش تشفير)","لأنها بطيئة","K8s مش بيقبلها","مفيش مشكلة"],0,"Base64 ترميز مش تشفير!"],
   ["الأمر لزيادة النسخ لـ 3:",["kubectl scale deployment app --replicas=3","kubectl grow app 3","kubectl add 3","kubectl copy app"],0,"scale."]
  ],
- lab:{title:"Killercoda Kubernetes Playground + Play with Kubernetes", url:"https://killercoda.com/playgrounds/scenario/kubernetes", cost:"مجاني (Killercoda محتاج تسجيل مجاني). بديل: labs.play-with-k8s.com (حساب Docker Hub مجاني)",
+ lab:{title:"Killercoda Kubernetes Playground", url:"https://killercoda.com/playgrounds/scenario/kubernetes", cost:"مجاني (Killercoda محتاج تسجيل مجاني بـ GitHub أو Google أو Email). Cluster من 2 Nodes",
   steps:["افتح الـ Kubernetes Playground واستنى الـ Cluster يجهز.","<code>kubectl get nodes</code> و <code>kubectl get pods -A</code>.","<code>kubectl create deployment web --image=nginx --replicas=2</code> ثم <code>kubectl get pods</code>.","امسح Pod واحد وشوف K8s بيرجّعه: <code>kubectl delete pod NAME</code>.","<code>kubectl expose deployment web --port=80 --type=NodePort</code> و <code>kubectl get svc</code>.","جرب <code>kubectl scale deployment web --replicas=4</code>."]},
  side:{title:"Side Quest 8: Kubernetes Manifests", why:"بتثبت إنك تعرف تنشر التطبيق على Kubernetes.", steps:[
   "ارفع Image التطبيق لـ Docker Hub (أو جرب محليًا بـ kind: <code>kind load docker-image</code>).",
