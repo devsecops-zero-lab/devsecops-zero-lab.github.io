@@ -1,0 +1,114 @@
+addP2({
+id:"c12",week:5,hours:"6-8",
+video:{id:"WXsD0ZgxjRw",title:"APIs for Beginners - How to use an API (Full Course / Tutorial)",channel:"freeCodeCamp.org"},
+video2:{id:"2JYT5f2isg4",title:"Full HTTP Networking Course - Fetch and REST APIs in JavaScript",channel:"freeCodeCamp.org"},
+lab:{url:"https://killercoda.com/playgrounds/scenario/ubuntu"},
+side:{code:[
+{file:"app/server.js",text:"const express = require('express');\nconst app = express();\napp.use(express.json());\n\nlet items = [{ id: 1, name: 'first item' }];\nlet nextId = 2;\n\napp.get('/', (req, res) => res.send('Hello DevSecOps'));\napp.get('/health', (req, res) => res.json({ status: 'ok' }));\n\napp.get('/items', (req, res) => res.json(items));\n\napp.get('/items/:id', (req, res) => {\n  const item = items.find((i) => i.id === Number(req.params.id));\n  if (!item) return res.status(404).json({ error: 'not found' });\n  res.json(item);\n});\n\napp.post('/items', (req, res) => {\n  const name = req.body && req.body.name;\n  if (typeof name !== 'string' || name.length === 0 || name.length > 100) {\n    return res.status(400).json({ error: 'name must be a string of 1-100 chars' });\n  }\n  const item = { id: nextId++, name };\n  items.push(item);\n  res.status(201).json(item);\n});\n\nmodule.exports = app;\n\nif (require.main === module) {\n  app.listen(3000, () => console.log('listening on 3000'));\n}\n"},
+{file:"app/test.js",text:"const test = require('node:test');\nconst assert = require('node:assert');\nconst app = require('./server');\n\nasync function withServer(fn) {\n  const server = app.listen(0);\n  const base = `http://localhost:${server.address().port}`;\n  try { await fn(base); } finally { server.close(); }\n}\n\ntest('health endpoint returns ok', () => withServer(async (base) => {\n  const body = await (await fetch(`${base}/health`)).json();\n  assert.strictEqual(body.status, 'ok');\n}));\n\ntest('POST /items creates an item (201)', () => withServer(async (base) => {\n  const res = await fetch(`${base}/items`, {\n    method: 'POST',\n    headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify({ name: 'test' }),\n  });\n  assert.strictEqual(res.status, 201);\n}));\n\ntest('POST /items rejects bad input (400)', () => withServer(async (base) => {\n  const res = await fetch(`${base}/items`, {\n    method: 'POST',\n    headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify({ name: 123 }),\n  });\n  assert.strictEqual(res.status, 400);\n}));\n\ntest('unknown item returns 404', () => withServer(async (base) => {\n  const res = await fetch(`${base}/items/999`);\n  assert.strictEqual(res.status, 404);\n}));\n"}
+]},
+en:{
+title:"How the Web and REST APIs Work",
+videoNote:"The first video is the main one (what an API is and how to call one). The second goes deeper into HTTP.",
+explain:[
+"## What happens when you open a website",
+"You type <code>https://example.com/shop</code>. Your browser asks <b>DNS</b> for the IP address, opens a <b>TCP</b> connection to port 443, starts <b>TLS</b> (encryption), then sends an <b>HTTP request</b>. The server runs some code, maybe asks a <b>database</b>, and sends back an <b>HTTP response</b>: a status code, headers and a body (HTML, JSON, an image). The browser renders it. Everything you saw in the networking chapter is used here.",
+"## Frontend, backend, database",
+"The <b>frontend</b> is the code that runs in the browser (HTML for structure, CSS for looks, JavaScript for behaviour). The <b>backend</b> is the code on the server (Node, Python, Java...). It holds the business rules and talks to the <b>database</b>. Security rule number one: <b>never trust the frontend</b>. Anyone can change what the browser sends, so the backend must validate everything again.",
+"## The anatomy of an HTTP request and response",
+"A request has a <b>method</b> (what to do), a <b>path</b> (which resource), <b>headers</b> (extra information such as <code>Content-Type</code> or <code>Authorization</code>) and sometimes a <b>body</b>. A response has a <b>status code</b>, headers and a body. Status families: <b>2xx</b> success (200 OK, 201 Created, 204 No Content), <b>3xx</b> redirect, <b>4xx</b> your mistake (400 bad request, 401 not authenticated, 403 not allowed, 404 not found, 429 too many requests), <b>5xx</b> server mistake (500, 502, 503).",
+"## REST in plain words",
+"A <b>REST API</b> exposes <b>resources</b> (nouns) at URLs and uses HTTP methods as the verbs: <code>GET /items</code> list, <code>GET /items/5</code> read one, <code>POST /items</code> create, <code>PUT</code> or <code>PATCH /items/5</code> update, <code>DELETE /items/5</code> remove. Data usually travels as <b>JSON</b>. <b>GET</b> must be safe (no changes). <b>PUT</b> and <b>DELETE</b> are <b>idempotent</b>: doing them twice gives the same end result. <b>POST</b> is not.",
+"## Authentication, cookies and tokens",
+"HTTP is <b>stateless</b>: the server does not remember you between requests. To stay logged in the client sends proof every time: a <b>session cookie</b> or a <b>token</b> (often a JWT) in the <code>Authorization: Bearer ...</code> header. <b>Authentication</b> answers \"who are you\", <b>authorization</b> answers \"what may you do\". Chapter 19 goes deeper.",
+"## Try it with curl",
+"<code>curl -i https://jsonplaceholder.typicode.com/posts/1</code> shows the status line, headers and JSON body. <code>curl -X POST -H \"Content-Type: application/json\" -d '{\"title\":\"hi\"}' URL</code> sends JSON. Add <code>-v</code> to see the full conversation. <code>jq</code> formats the JSON.",
+"## Designing a safe API",
+"Validate every input (type, length, range) and return clear status codes. Never put secrets in URLs (they end up in logs). Add <b>rate limiting</b> so one client cannot flood you. Return generic error messages to users and keep the details in your logs. Always use HTTPS."
+],
+deep:{
+goals:["Describe step by step what happens when a page loads","Read and choose HTTP methods and status codes","Explain REST and idempotency","Call an API with curl and read JSON","Add validated endpoints to a small backend and test them"],
+analogy:"A <b>restaurant</b>. You (client) give an order to the waiter (HTTP request). The kitchen (backend) cooks using the pantry (database). The waiter brings the dish and a receipt (response and status code). The menu is the API documentation, and the waiter checks your table number (authentication) before serving.",
+walk:["Run <code>curl -i https://jsonplaceholder.typicode.com/posts/1</code> and find the status line, headers and body.","Change the URL to <code>/posts/99999</code> and read the 404.","Send a POST with JSON using <code>curl -X POST</code> and read the 201 response.","Add <code>/items</code> endpoints to your Express app with validation.","Write tests for the success case, the 400 case and the 404 case."],
+why:"Almost every application you will deploy is an HTTP service, and almost every attack on one is an attack on its API. If you understand methods, status codes, authentication and validation, you can test, monitor and secure services, and you will understand the OWASP Top 10 examples much better.",
+mistakes:["Trusting data from the browser without validating it on the server.","Using GET for actions that change data.","Always returning 200 even for errors, which breaks monitoring.","Putting tokens or passwords in the URL query string.","Returning detailed stack traces to the user."],
+real:"A mobile app calls <code>GET /orders/105</code>. The backend forgot to check that order 105 belongs to the caller, so changing the number to 106 leaked a stranger's order. That single missing authorization check is the classic Broken Access Control bug from the OWASP list."
+},
+quick:[
+["What does the HTTP status code 201 mean?",["Created: the resource was made","Not found","Server error","Redirect"],0,"POST that creates something should answer 201."],
+["Which HTTP method should never change data?",["GET","POST","DELETE","PUT"],0,"GET must be safe, which is why a link can be opened without side effects."],
+["What does 'stateless' mean for HTTP?",["The server does not remember you between requests","The server has no state","The page has no CSS","The request has no body"],0,"That is why each request carries a cookie or token."],
+["Which status code family means the client made a mistake?",["4xx","2xx","3xx","5xx"],0,"400, 401, 403, 404 and 429 are client-side errors."],
+["What is JSON?",["A text format for structured data","A database","A web server","A programming language"],0,"APIs mostly send and receive JSON."]
+],
+big:[
+["What is the difference between 401 and 403?",["401 means not authenticated, 403 means authenticated but not allowed","They are identical","401 is a server error","403 means not found"],0,"401: who are you? 403: I know you, but you may not do this."],
+["Which statement about idempotency is correct?",["Calling DELETE /items/5 twice leaves the same end state","POST is always idempotent","GET changes data","PUT cannot be repeated"],0,"The second DELETE may return 404, but the end state is the same."],
+["A user changes <code>/orders/105</code> to <code>/orders/106</code> and sees a stranger's order. What is missing?",["An authorization check on the object","A longer URL","HTTPS","A bigger database"],0,"The server must verify that the order belongs to the caller."],
+["Why must the backend validate input even if the frontend already does?",["Attackers can bypass the frontend and send requests directly","The backend is faster","The frontend is illegal","Validation is optional"],0,"Never trust the client."],
+["Which header usually carries a Bearer token?",["Authorization","Content-Length","Accept","Host"],0,"<code>Authorization: Bearer &lt;token&gt;</code>."],
+["Which is a good REST URL to list all users?",["GET /users","GET /getAllUsers","POST /deleteUsers","GET /do?action=list"],0,"Nouns in the URL, verbs in the HTTP method."],
+["Why is it a bad idea to put an API key in the URL query string?",["URLs are stored in logs, history and proxies","Query strings are slow","Browsers block them","It is fine"],0,"Use a header instead."],
+["What does a 503 response suggest?",["The service is unavailable or overloaded","The page does not exist","Success","You typed a wrong password"],0,"5xx is a server-side problem. Retry later and check monitoring."],
+["What is rate limiting for?",["Stopping one client from flooding the service","Making responses bigger","Encrypting traffic","Caching images"],0,"It protects availability and slows brute-force attacks."],
+["What does <code>curl -i</code> show that plain <code>curl</code> does not?",["The response headers and status line","The password","The source code","The server's disk"],0,"Add <code>-v</code> to also see the request and TLS details."],
+["Which is the best way to answer a user when an unexpected exception occurs?",["A generic 500 message, with the details only in the server logs","The full stack trace","A blank page","The database password"],0,"Detailed errors help attackers."],
+["Which of these is part of the response, not the request?",["Status code","Method","Path","Query string"],0,"Requests have method and path. Responses have a status code."],
+["Why does a REST API return 404 for an unknown item instead of 200 with an empty body?",["Clients and monitoring rely on correct status codes","404 is faster","200 is illegal","No reason"],0,"Correct status codes make APIs predictable and observable."]
+],
+lab:{title:"Practise HTTP with curl in a free Linux playground",cost:"Free. Killercoda Ubuntu playground (a free Killercoda sign-in is needed for the terminal).",steps:["Open the playground and wait for the terminal.","Run <code>curl -i https://jsonplaceholder.typicode.com/posts/1</code>. Find the status code, the Content-Type header and the JSON body.","Run <code>curl -s https://jsonplaceholder.typicode.com/posts | head -c 300</code> and then install jq with <code>apt-get install -y jq</code> and try <code>curl -s .../posts/1 | jq .title</code>.","Send a POST: <code>curl -i -X POST -H 'Content-Type: application/json' -d '{\"title\":\"hello\",\"body\":\"x\",\"userId\":1}' https://jsonplaceholder.typicode.com/posts</code> and note the 201.","Request <code>/posts/99999</code> and note the 404. Write down which status codes you saw and what each meant."]},
+side:{title:"Side Quest 12: a small REST API with tests",why:"A real API (with validation and correct status codes) gives your pipeline something worth testing and scanning.",steps:["Replace <code>app/server.js</code> with the version below (it keeps <code>/health</code> and adds <code>/items</code>).","Replace <code>app/test.js</code> with the version below.","Run <code>cd app && npm test</code>. All 4 tests must pass.","Start the app and try it: <code>curl -i -X POST -H 'Content-Type: application/json' -d '{\"name\":\"a\"}' localhost:3000/items</code>, then a bad body, then <code>/items/999</code>.","Commit and push. Check that your CI workflow from chapter 7 is still green."],note:"Data is kept in memory on purpose to stay simple: it resets when the app restarts. A real database comes in the next chapter.",deliver:"Green tests in CI and a screenshot of the three curl results (201, 400, 404)."}
+},
+ar:{
+title:"إزاي الويب و REST APIs بيشتغلوا",
+videoNote:"الفيديو الأول هو الأساسي (يعني إيه API وإزاي تناديه). التاني بيدخل أعمق في HTTP.",
+explain:[
+"## إيه اللي بيحصل لما تفتح موقع",
+"بتكتب <code>https://example.com/shop</code>. المتصفح بيسأل <b>DNS</b> عن عنوان الـ IP، وبيفتح اتصال <b>TCP</b> على بورت 443، وبيبدأ <b>TLS</b> (التشفير)، وبعدين بيبعت <b>HTTP request</b>. السيرفر بيشغّل كود وممكن يسأل <b>database</b>، وبيرجّع <b>HTTP response</b>: status code و headers و body (HTML أو JSON أو صورة). والمتصفح بيعرضها. كل اللي شفته في فصل الشبكات بيتستخدم هنا.",
+"## Frontend و Backend و Database",
+"الـ <b>Frontend</b> هو الكود اللي بيشتغل في المتصفح (HTML للهيكل و CSS للشكل و JavaScript للسلوك). والـ <b>Backend</b> هو الكود على السيرفر (Node أو Python أو Java...) وفيه قواعد الشغل وبيكلم الـ <b>database</b>. قاعدة الأمان رقم واحد: <b>متثقش في الـ frontend أبدًا</b>. أي حد يقدر يغيّر اللي المتصفح بيبعته، فالـ backend لازم يراجع كل حاجة تاني.",
+"## تشريح الـ HTTP request والـ response",
+"الـ request فيه <b>method</b> (إيه المطلوب) و<b>path</b> (أنهي resource) و<b>headers</b> (معلومات إضافية زي <code>Content-Type</code> أو <code>Authorization</code>) وأحيانًا <b>body</b>. والـ response فيه <b>status code</b> و headers و body. عائلات الـ status: <b>2xx</b> نجاح (200 OK و201 Created و204 No Content)، <b>3xx</b> redirect، <b>4xx</b> غلطتك (400 طلب غلط و401 مش authenticated و403 مش مسموح و404 مش موجود و429 طلبات كتير)، <b>5xx</b> غلطة السيرفر (500 و502 و503).",
+"## الـ REST ببساطة",
+"الـ <b>REST API</b> بيعرض <b>resources</b> (أسماء) على URLs وبيستخدم HTTP methods كأفعال: <code>GET /items</code> قايمة، <code>GET /items/5</code> واحد، <code>POST /items</code> إنشاء، <code>PUT</code> أو <code>PATCH /items/5</code> تعديل، <code>DELETE /items/5</code> حذف. البيانات غالبًا <b>JSON</b>. الـ <b>GET</b> لازم يبقى آمن (من غير تغيير). والـ <b>PUT</b> و<b>DELETE</b> <b>idempotent</b>: لو عملتهم مرتين النتيجة النهائية نفسها. أما <b>POST</b> فلأ.",
+"## الـ Authentication والـ cookies والـ tokens",
+"الـ HTTP <b>stateless</b>: السيرفر مش بيفتكرك بين الطلبات. عشان تفضل logged in، الـ client بيبعت إثبات كل مرة: <b>session cookie</b> أو <b>token</b> (غالبًا JWT) في header الـ <code>Authorization: Bearer ...</code>. الـ <b>Authentication</b> بتجاوب \"إنت مين\" والـ <b>Authorization</b> بتجاوب \"مسموحلك بإيه\". فصل 19 بيدخل أعمق.",
+"## جرّبها بـ curl",
+"<code>curl -i https://jsonplaceholder.typicode.com/posts/1</code> بتوريك سطر الـ status والـ headers وجسم الـ JSON. و<code>curl -X POST -H \"Content-Type: application/json\" -d '{\"title\":\"hi\"}' URL</code> بتبعت JSON. ضيف <code>-v</code> عشان تشوف المحادثة كلها. و<code>jq</code> بينسّق الـ JSON.",
+"## تصميم API آمن",
+"راجع كل input (النوع والطول والمدى) وارجّع status codes واضحة. متحطش secrets في الـ URLs (بتتسجل في اللوجات). ضيف <b>rate limiting</b> عشان عميل واحد ميغرّقكش. ارجّع رسائل أخطاء عامة للمستخدم واحتفظ بالتفاصيل في اللوجات. واستخدم HTTPS دايمًا."
+],
+deep:{
+goals:["تشرح خطوة بخطوة إيه اللي بيحصل لما صفحة تتحمّل","تقرا وتختار HTTP methods و status codes","تشرح REST و idempotency","تنادي API بـ curl وتقرا JSON","تضيف endpoints مع validation لـ backend صغير وتختبرها"],
+analogy:"<b>مطعم</b>. إنت (الـ client) بتدي الأوردر للجرسون (HTTP request). المطبخ (الـ backend) بيطبخ من المخزن (الـ database). الجرسون بيجيب الطبق والفاتورة (response وstatus code). المنيو هو توثيق الـ API، والجرسون بيتأكد من رقم ترابيزتك (authentication) قبل ما يخدمك.",
+walk:["شغّل <code>curl -i https://jsonplaceholder.typicode.com/posts/1</code> ودوّر على سطر الـ status والـ headers والـ body.","غيّر الـ URL لـ <code>/posts/99999</code> واقرا الـ 404.","ابعت POST بـ JSON بـ <code>curl -X POST</code> واقرا رد الـ 201.","ضيف endpoints <code>/items</code> لتطبيق Express بتاعك مع validation.","اكتب اختبارات لحالة النجاح وحالة الـ 400 وحالة الـ 404."],
+why:"تقريبًا كل تطبيق هتعمله deploy هو HTTP service، وتقريبًا كل هجوم عليه هو هجوم على الـ API بتاعه. لو فاهم الـ methods والـ status codes والـ authentication والـ validation هتقدر تختبر وتراقب وتأمّن الـ services، وهتفهم أمثلة OWASP Top 10 أحسن بكتير.",
+mistakes:["الثقة في بيانات المتصفح من غير ما تراجعها على السيرفر.","استخدام GET لأفعال بتغيّر بيانات.","ارجاع 200 دايمًا حتى في الأخطاء، وده بيبوّظ الـ monitoring.","وضع tokens أو passwords في الـ query string.","إرجاع stack traces مفصلة للمستخدم."],
+real:"تطبيق موبايل بينادي <code>GET /orders/105</code>. الـ backend نسي يتأكد إن الأوردر 105 بتاع صاحب الطلب، فتغيير الرقم لـ 106 سرّب أوردر حد غريب. الغلطة دي (غياب فحص authorization واحد) هي bug الـ Broken Access Control الكلاسيكي في قايمة OWASP."
+},
+quick:[
+["الـ HTTP status code بقيمة 201 معناه إيه؟",["Created: الـ resource اتعمل","مش موجود","غلط في السيرفر","Redirect"],0,"الـ POST اللي بينشئ حاجة المفروض يرد 201."],
+["أنهي HTTP method مينفعش يغيّر بيانات؟",["GET","POST","DELETE","PUT"],0,"الـ GET لازم يبقى آمن، عشان كده تقدر تفتح لينك من غير آثار جانبية."],
+["يعني إيه HTTP 'stateless'؟",["السيرفر مش بيفتكرك بين الطلبات","السيرفر من غير حالة","الصفحة من غير CSS","الـ request من غير body"],0,"عشان كده كل request بيشيل cookie أو token."],
+["أنهي عائلة status codes معناها إن الـ client غلط؟",["4xx","2xx","3xx","5xx"],0,"400 و401 و403 و404 و429 كلها أخطاء من ناحية الـ client."],
+["إيه هو الـ JSON؟",["صيغة نصية للبيانات المنظمة","database","web server","لغة برمجة"],0,"الـ APIs غالبًا بتبعت وتستقبل JSON."]
+],
+big:[
+["إيه الفرق بين 401 و 403؟",["401 يعني مش authenticated و403 يعني authenticated بس مش مسموح","متطابقين","401 غلط سيرفر","403 يعني مش موجود"],0,"401: إنت مين؟ 403: عارفك بس مينفعش تعمل ده."],
+["أنهي جملة عن idempotency صح؟",["نداء DELETE /items/5 مرتين بيسيب نفس الحالة النهائية","POST دايمًا idempotent","GET بيغيّر بيانات","PUT مينفعش يتكرر"],0,"الـ DELETE التاني ممكن يرد 404 بس الحالة النهائية واحدة."],
+["مستخدم غيّر <code>/orders/105</code> لـ <code>/orders/106</code> وشاف أوردر غريب. إيه الناقص؟",["فحص authorization على الـ object","URL أطول","HTTPS","database أكبر"],0,"السيرفر لازم يتأكد إن الأوردر بتاع صاحب الطلب."],
+["ليه الـ backend لازم يراجع الـ input حتى لو الـ frontend راجعه؟",["المهاجم يقدر يتخطى الـ frontend ويبعت requests مباشرة","الـ backend أسرع","الـ frontend ممنوع","المراجعة اختيارية"],0,"متثقش في الـ client أبدًا."],
+["أنهي header بيشيل Bearer token عادةً؟",["Authorization","Content-Length","Accept","Host"],0,"<code>Authorization: Bearer &lt;token&gt;</code>."],
+["أنهي URL مناسب لـ REST عشان تجيب كل المستخدمين؟",["GET /users","GET /getAllUsers","POST /deleteUsers","GET /do?action=list"],0,"أسماء في الـ URL وأفعال في الـ HTTP method."],
+["ليه فكرة وحشة تحط API key في الـ query string؟",["الـ URLs بتتخزن في اللوجات والـ history والـ proxies","الـ query strings بطيئة","المتصفحات بتمنعها","عادي"],0,"استخدم header بدلها."],
+["الـ response بـ 503 بيوحي بإيه؟",["الخدمة مش متاحة أو عليها ضغط","الصفحة مش موجودة","نجاح","كتبت password غلط"],0,"5xx مشكلة من السيرفر. جرب تاني وراجع الـ monitoring."],
+["الـ rate limiting بيستخدم في إيه؟",["يمنع عميل واحد من إنه يغرّق الخدمة","يكبّر الـ responses","يشفّر الترافيك","يعمل cache للصور"],0,"بيحمي الـ availability وبيبطّأ هجمات الـ brute-force."],
+["الـ <code>curl -i</code> بيوريك إيه وـ curl العادي لأ؟",["الـ response headers وسطر الـ status","الـ password","الكود المصدري","disk السيرفر"],0,"ضيف <code>-v</code> عشان تشوف كمان الـ request وتفاصيل TLS."],
+["أحسن رد للمستخدم لما يحصل exception مش متوقع؟",["رسالة 500 عامة، والتفاصيل في لوجات السيرفر بس","الـ stack trace كامل","صفحة فاضية","password الـ database"],0,"الأخطاء المفصلة بتساعد المهاجمين."],
+["أنهي حاجة من دول جزء من الـ response مش الـ request؟",["Status code","Method","Path","Query string"],0,"الـ requests فيها method و path. والـ responses فيها status code."],
+["ليه REST API بيرجّع 404 لعنصر مش موجود بدل 200 مع body فاضي؟",["الـ clients والـ monitoring معتمدين على status codes صح","الـ 404 أسرع","الـ 200 ممنوع","مفيش سبب"],0,"الـ status codes الصح بتخلي الـ APIs متوقعة وقابلة للمراقبة."]
+],
+lab:{title:"تمرّن على HTTP بـ curl في playground Linux مجاني",cost:"مجاني. Killercoda Ubuntu playground (محتاج تسجيل دخول Killercoda مجاني عشان الـ terminal).",steps:["افتح الـ playground واستنى الـ terminal.","شغّل <code>curl -i https://jsonplaceholder.typicode.com/posts/1</code>. لاقي الـ status code وهيدر Content-Type وجسم الـ JSON.","شغّل <code>curl -s https://jsonplaceholder.typicode.com/posts | head -c 300</code> وبعدين ثبّت jq بـ <code>apt-get install -y jq</code> وجرب <code>curl -s .../posts/1 | jq .title</code>.","ابعت POST: <code>curl -i -X POST -H 'Content-Type: application/json' -d '{\"title\":\"hello\",\"body\":\"x\",\"userId\":1}' https://jsonplaceholder.typicode.com/posts</code> ولاحظ الـ 201.","اطلب <code>/posts/99999</code> ولاحظ الـ 404. اكتب أنهي status codes شفتها ومعنى كل واحد."]},
+side:{title:"Side Quest 12: REST API صغير بـ اختبارات",why:"API حقيقي (بـ validation و status codes صح) بيدي الـ pipeline بتاعك حاجة تستاهل تتختبر وتتفحص.",steps:["استبدل <code>app/server.js</code> بالنسخة اللي تحت (بتحتفظ بـ <code>/health</code> وبتضيف <code>/items</code>).","استبدل <code>app/test.js</code> بالنسخة اللي تحت.","شغّل <code>cd app && npm test</code>. لازم الـ 4 اختبارات ينجحوا.","شغّل التطبيق وجربه: <code>curl -i -X POST -H 'Content-Type: application/json' -d '{\"name\":\"a\"}' localhost:3000/items</code> وبعدين body غلط وبعدين <code>/items/999</code>.","اعمل Commit و Push. اتأكد إن الـ CI workflow من فصل 7 لسه أخضر."],note:"البيانات محفوظة في الذاكرة عن قصد عشان نبسّط: بتتصفّر لما التطبيق يعيد التشغيل. الـ database الحقيقية في الفصل الجاي.",deliver:"اختبارات خضرا في الـ CI + سكرين شوت لنتايج curl التلاتة (201 و400 و404)."}
+}
+});

@@ -9,6 +9,7 @@ try{var q=(location.search.match(/[?&]lang=(ar|en)/)||[])[1];lang=q||localStorag
 function T(){return window.UI[lang]}
 var WEEKS={en:{1:['Foundations','Computers, Linux, Bash, networking, Git and YAML'],2:['Ship it','Docker, Compose, CI/CD and GitHub Actions'],3:['Orchestrate and secure','Kubernetes, DevSecOps concepts and OWASP Top 10'],4:['Scan and show','Trivy, Gitleaks, SonarQube/CodeQL and your CV project']},
  ar:{1:['الأساسيات','الكمبيوتر، Linux، Bash، الشبكات، Git وYAML'],2:['الشحن والنشر','Docker وCompose وCI/CD وGitHub Actions'],3:['التنسيق والأمان','Kubernetes ومفاهيم DevSecOps وOWASP Top 10'],4:['الفحص والعرض','Trivy وGitleaks وSonarQube/CodeQL ومشروع الـ CV']}};
+if(window.P2WEEKS){Object.assign(WEEKS.en,P2WEEKS.en);Object.assign(WEEKS.ar,P2WEEKS.ar)}
 
 function ch(id){return C.filter(function(c){return c.id===id})[0]}
 function st(id){var s=P[id]||(P[id]={});if(s.read===undefined){s.read=0;s.v1=0;s.quick=null;s.big=null;s.lab=0;s.side=[]}if(!s.side)s.side=[];return s}
@@ -62,7 +63,7 @@ function home(){
   var t=T(),h='<section class="hero"><div class="kicker">'+t.heroKicker+'</div><h1>'+t.heroTitle+'</h1><p class="lead">'+t.heroSub+'</p>';
   var f=firstOpen(),started=C.some(function(c){return pct(c)>0});
   if(f){h+='<p><a class="btn big" href="#/c/'+f.id+'">'+(started?t.cont:t.start)+(lang==='ar'?' ←':' →')+'</a></p>'+(started?'<div class="exp">'+t.contWhere+esc(V(f).title)+'</div>':'')}
-  h+='<div class="stats"><div><b>'+C.length+'</b><span>'+t.statChapters+'</span></div><div><b>4</b><span>'+t.statWeeks+'</span></div><div><b>'+nQuestions()+'</b><span>'+t.statQuestions+'</span></div><div><b>$0</b><span>'+t.statFree+'</span></div></div></section>';
+  h+='<div class="stats"><div><b>'+C.length+'</b><span>'+t.statChapters+'</span></div><div><b>'+C.reduce(function(m,c){return Math.max(m,c.week)},0)+'</b><span>'+t.statWeeks+'</span></div><div><b>'+nQuestions()+'</b><span>'+t.statQuestions+'</span></div><div><b>$0</b><span>'+t.statFree+'</span></div></div></section>';
   h+='<div class="card"><div class="row"><b>'+t.overall+'</b><b class="big-n">'+Math.round(total()*100)+'%</b></div><div class="bar"><i style="width:'+Math.round(total()*100)+'%"></i></div><p><span class="tag">'+t.tagPhase+'</span><span class="tag">'+t.tagSaved+'</span></p></div>';
   h+='<div class="warn"><b>'+t.honestTitle+'</b> '+t.honest+'</div>';
   h+='<h2>'+t.pathH+'</h2>';
