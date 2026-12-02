@@ -142,7 +142,7 @@ window.CHAPTERS.push(
   "<b>أنواع الفحص:</b> <b>SAST</b> (فحص الكود نفسه من غير تشغيله، زي SonarQube/CodeQL) · <b>DAST</b> (فحص التطبيق وهو شغال، زي OWASP ZAP) · <b>SCA</b> (فحص المكتبات والـ Dependencies الضعيفة، زي Dependabot/Trivy) · <b>Secret Scanning</b> (دور على باسوردات متسربة، زي Gitleaks) · <b>Container Scanning</b> (فحص الـ Images، زي Trivy) · <b>IaC Scanning</b> (فحص ملفات Terraform/K8s).",
   "<b>CIA Triad:</b> <b>Confidentiality</b> (السرية) · <b>Integrity</b> (سلامة البيانات) · <b>Availability</b> (التوفر). أي ثغرة بتضرب واحد منهم.",
   "<b>CVE</b> رقم رسمي لثغرة معروفة (مثال: CVE-2021-44228 هي Log4Shell). <b>CVSS</b> درجة خطورتها من 0 لـ 10 (Low, Medium, High, Critical). <b>SBOM</b> قايمة بكل المكونات والمكتبات في تطبيقك.",
-  "<b>OWASP Top 10</b> قايمة بأخطر 10 مخاطر في تطبيقات الويب (إصدار 2021 هو الأشهر): A01 Broken Access Control · A02 Cryptographic Failures · A03 Injection · A04 Insecure Design · A05 Security Misconfiguration · A06 Vulnerable and Outdated Components · A07 Identification and Authentication Failures · A08 Software and Data Integrity Failures · A09 Security Logging and Monitoring Failures · A10 Server-Side Request Forgery (SSRF). (راجع owasp.org/Top10 لو في إصدار أحدث.)",
+  "<b>OWASP Top 10</b> قايمة توعية بأخطر 10 مخاطر في تطبيقات الويب. أحدث إصدار هو <b>2025</b> (اللي قبله كان 2021): A01 Broken Access Control · A02 Security Misconfiguration · A03 Software Supply Chain Failures · A04 Cryptographic Failures · A05 Injection · A06 Insecure Design · A07 Authentication Failures · A08 Software or Data Integrity Failures · A09 Security Logging and Alerting Failures · A10 Mishandling of Exceptional Conditions. (في 2021 كان SSRF قايمة لوحده، وفي 2025 بقى جزء من Broken Access Control.) كتير من الفيديوهات لسه بتستخدم ترقيم 2021، فافهم الأفكار مش الأرقام بس، وراجع owasp.org/Top10 لأي تحديث.",
   "<b>مثال Injection:</b> لو الكود بيركّب استعلام SQL من مدخلات المستخدم، ممكن المهاجم يكتب <code>' OR '1'='1</code> فيشوف كل البيانات. الحل: <b>Parameterized queries</b> والتحقق من المدخلات.",
   "<b>Least Privilege و Defense in Depth:</b> أقل صلاحية تكفي، وأكتر من طبقة حماية. <b>Supply Chain Security:</b> اللي بتستخدمه من مكتبات وImages جزء من أمانك.",
   "<b>أخلاقيات:</b> تدرّب بس على أهداف قانونية مصرّح بيها (Juice Shop، PortSwigger labs). ما تجرّبش على مواقع حقيقية من غير إذن مكتوب."
@@ -158,7 +158,7 @@ window.CHAPTERS.push(
  big:[
   ["أي دي أداة SCA؟",["Dependabot/Trivy (بتفحص المكتبات)","Wireshark","Photoshop","Docker Hub"],0,"SCA = Software Composition Analysis."],
   ["أيها بيكتشف باسورد اتحط بالغلط في الكود؟",["Secret scanning (Gitleaks)","DAST","Load testing","Compression"],0,"Gitleaks بيمسح الكود والتاريخ."],
-  ["أي من دول من OWASP Top 10؟",["Broken Access Control","Slow Wi-Fi","Large Images","Old Monitors"],0,"A01:2021."],
+  ["أي من دول من OWASP Top 10؟",["Broken Access Control","Slow Wi-Fi","Large Images","Old Monitors"],0,"A01 في قايمة 2025 كمان."],
   ["Shift Left معناه:",["نفحص الأمان من بدري في الـ Pipeline","نأجل الأمان","نشيل الاختبارات","نعمل Deploy أسرع بس"],0,"أرخص وأأمن."],
   ["CVSS 9.8 يعتبر:",["Critical","Low","Medium","معلومة بس"],0,"9.0-10 = Critical."],
   ["مفهوم Least Privilege معناه:",["نادّي كل مستخدم/خدمة أقل صلاحيات لازمة","الكل Admin","نمنع الدخول تمامًا","نعطي الصلاحية بدون حدود"],0,"بيقلل الضرر لو حصل اختراق."],

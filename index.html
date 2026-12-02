@@ -1,23 +1,32 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DevSecOps من الصفر | تعلّم مجاني</title>
-<meta name="description" content="منصة مجانية تفاعلية لتعلم DevSecOps من الصفر بالعربي المصري مع مصطلحات إنجليزي.">
+<title>DevSecOps from Zero | Free interactive course</title>
+<meta name="description" content="A free, interactive DevSecOps course for complete beginners.">
+<meta name="theme-color" content="#0b1020">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top">
-  <button id="menuBtn" aria-label="القايمة" class="icon">☰</button>
-  <a href="#/" class="brand">DevSecOps من الصفر</a>
-  <div class="pbar" title="تقدمك"><div id="topBar"></div></div>
+  <button id="menuBtn" aria-label="Menu" class="icon">☰</button>
+  <a href="#/" class="brand"><span class="logo">⚙</span><span id="brand">DevSecOps from Zero</span></a>
+  <span class="grow"></span>
+  <button id="langBtn" class="lang" aria-label="Switch language">عربي</button>
+  <div class="topline"><div id="topBar"></div></div>
 </header>
-<nav id="side" class="side" aria-label="الفصول"></nav>
+<nav id="side" class="side" aria-label="Chapters"></nav>
 <main id="app" tabindex="-1"></main>
-<footer class="foot">مجاني بالكامل · تقدمك محفوظ في المتصفح بس · الكورس ده بيديك أساس ومشروع، ومش بيضمن وظيفة.</footer>
+<footer class="foot" id="foot"></footer>
+<noscript><p style="padding:20px;color:#fff">This site needs JavaScript. الموقع ده محتاج JavaScript.</p></noscript>
+<script src="i18n.js"></script>
 <script src="content1.js"></script>
 <script src="content2.js"></script>
+<script src="en1.js"></script>
+<script src="en2.js"></script>
+<script src="deep_en.js"></script>
+<script src="deep_ar.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

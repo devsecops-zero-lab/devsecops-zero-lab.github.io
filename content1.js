@@ -139,7 +139,7 @@ window.CHAPTERS.push(
   ["الـ CIDR /24 بيدّي تقريبًا كام عنوان؟",["256","24","1024","65536"],0,"2^(32-24) = 256."],
   ["لو تطبيقك شغال على Port 3000 على جهازك، تفتحه بـ:",["http://localhost:3000","https://localhost:80","ftp://3000","ssh://localhost"],0,"localhost + الـ Port."]
  ],
- lab:{title:"مختبر محلي: افحص شبكتك بنفسك (بدون أي موقع)", url:"https://nmap.org/book/man.html", cost:"مجاني (على جهازك أو Killercoda). الرابط دليل Nmap الرسمي",
+ lab:{title:"مختبر محلي: افحص شبكتك بنفسك (بدون أي موقع)", url:"https://killercoda.com/playgrounds/scenario/ubuntu", cost:"مجاني (على جهازك أو Killercoda). الرابط دليل Nmap الرسمي",
   steps:["على Terminal Linux/WSL: <code>ping -c 4 8.8.8.8</code> و <code>dig google.com</code> وشوف الـ IP.","<code>curl -I https://example.com</code> وحدد الـ Status code والـ Headers.","<code>ss -tulpn</code> وشوف أي Ports مفتوحة عندك.","شغل سيرفر بسيط: <code>python3 -m http.server 8000</code> وبعدين من Terminal تاني <code>curl localhost:8000</code> و <code>ss -tulpn | grep 8000</code>.","(اختياري) ثبت nmap وجرب <code>nmap -sT localhost</code> على جهازك بس. <b>ما تفحصش أجهزة أو مواقع مش بتاعتك أبدًا.</b>"]},
  side:{title:"Side Quest 4: وثّق شبكة مشروعك", why:"بتبين إنك فاهم الـ Ports والـ Traffic في مشروعك.", steps:[
   "اعمل ملف <code>docs/network.md</code> في الـ Repo.",
