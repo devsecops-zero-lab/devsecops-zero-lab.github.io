@@ -31,7 +31,8 @@ function V(c){
     o.lab={url:e.lab.url||c.lab.url,title:e.lab.title,cost:e.lab.cost,steps:e.lab.steps};
     o.side={title:e.side.title,why:e.side.why,steps:e.side.steps,deliver:e.side.deliver,note:e.side.note,code:c.side.code&&c.side.code.map(function(f,i){return {file:(e.side.codeLabels&&e.side.codeLabels[i])||f.file,text:f.text}})};
     if(e.links)o.links=e.links;
-  }else{o.subtitle=c.en;var a=window.ARQ&&window.ARQ[c.id];if(a){o.quick=a.quick;o.big=a.big}}
+  }else{o.subtitle=c.en;var a=window.ARQ&&window.ARQ[c.id];if(a){o.quick=a.quick;o.big=a.big}
+    var ax=window.ARX&&window.ARX[c.id];if(ax)o.explain=ax}
   o.deep=(window.DEEP&&window.DEEP[lang]&&window.DEEP[lang][c.id])||{};
   return o;
 }
