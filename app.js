@@ -126,9 +126,10 @@ function checklist(c){
 }
 function refreshChecklist(c){var e=$('#cl');if(e)e.outerHTML=checklist(c)}
 
-function sec(n,title,inner){return '<section class="sec"><h2><span class="sn">'+n+'</span>'+title+'</h2>'+inner+'</section>'}
+function sec(n,title,inner){return '<section class="sec" id="sec'+n+'"><h2><span class="sn">'+n+'</span>'+title+'</h2>'+inner+'</section>'}
 function chapter(id){
-  var t=T(),c0=ch(id),c=V(c0),d=c.deep,i=C.indexOf(c0),s=st(c.id),n=0;
+  var t=T(),c0=ch(id),c=V(c0),d=c.deep,i=C.indexOf(c0),s=st(c.id),n=0,rail=[];
+  function S(title,inner){n++;rail.push([n,title]);return sec(n,title,inner)}
   var h='<div class="chead"><span class="tag">'+t.week+' '+c.week+'</span><span class="tag">~'+c.hours+' '+(lang==='en'?'h':'س')+'</span></div><h1>'+(i+1)+'. '+esc(c.title)+'</h1>'+(c.subtitle?'<div class="exp ltr">'+esc(c.subtitle)+'</div>':'');
   h+=checklist(c);
   if(d.goals&&d.goals.length){h+='<div class="card goals"><b>'+t.secGoals+':</b><ul>';d.goals.forEach(function(g){h+='<li>'+g+'</li>'});h+='</ul></div>'}
@@ -142,22 +143,25 @@ function chapter(id){
   if(d.mistakes&&d.mistakes.length){L+='<div class="callout mist"><b>⚠️ '+t.mistakesH+'</b><ul>';d.mistakes.forEach(function(x){L+='<li>'+x+'</li>'});L+='</ul></div>'}
   if(d.real)L+='<div class="callout real"><b>🏢 '+t.realH+'</b><p>'+d.real+'</p></div>';
   L+='<label class="chk"><input type="checkbox" data-k="read" '+(s.read?'checked':'')+'><span>'+t.doneRead+'</span></label>';
-  h+=sec(++n,t.secLearn,L);
+  h+=S(t.secLearn,L);
   var Vd=video(c.video,t.vidMain)+'<label class="chk"><input type="checkbox" data-k="v1" '+(s.v1?'checked':'')+'><span>'+t.doneVideo+'</span></label>'+video(c.video2,t.vidOpt);
   if(c.links){Vd+='<div class="card"><b>'+t.officialH+':</b><ul>';c.links.forEach(function(l){Vd+='<li><a href="'+l.u+'" target="_blank" rel="noopener">'+esc(l.t)+' ↗</a></li>'});Vd+='</ul></div>'}
-  h+=sec(++n,t.secVideo,Vd);
-  h+=sec(++n,t.secQuick,quiz('quick',c.quick));
+  h+=S(t.secVideo,Vd);
+  h+=S(t.secQuick,quiz('quick',c.quick));
   var Lb='<div class="card"><b>'+esc(c.lab.title)+'</b><div class="exp">'+t.cost+': '+c.lab.cost+'</div><p><a class="btn" href="'+c.lab.url+'" target="_blank" rel="noopener">'+t.openLab+'</a></p><ol class="steps">';
   c.lab.steps.forEach(function(x){Lb+='<li>'+x+'</li>'});
   Lb+='</ol><div class="exp">'+t.labTip+'</div><label class="chk"><input type="checkbox" data-k="lab" '+(s.lab?'checked':'')+'><span>'+t.doneLab+'</span></label></div>';
-  h+=sec(++n,t.secLab,Lb);
+  h+=S(t.secLab,Lb);
   var Sd='<div class="card"><b>🧩 '+esc(c.side.title)+'</b><div class="info">'+c.side.why+' ('+t.sideCV+' <a href="#/project">'+t.projectPage+'</a>)</div>';
   c.side.steps.forEach(function(x,j){Sd+='<label class="chk"><input type="checkbox" data-side="'+j+'" '+(s.side[j]?'checked':'')+'><span>'+x+'</span></label>'});
   if(c.side.code){c.side.code.forEach(function(f){Sd+='<div class="fn">'+esc(f.file)+'</div><pre><code>'+esc(f.text)+'</code></pre>'})}
   if(c.side.note)Sd+='<div class="warn">'+c.side.note+'</div>';
   Sd+='<div class="deliv"><b>'+t.deliverable+'</b> '+c.side.deliver+'</div></div>';
-  h+=sec(++n,t.secSide,Sd);
-  h+=sec(++n,t.secBig,quiz('big',c.big));
+  h+=S(t.secSide,Sd);
+  h+=S(t.secBig,quiz('big',c.big));
+  var rh='<nav class="rail" aria-label="'+esc(t.onPage)+'"><div class="rail-t">'+esc(t.onPage)+'</div>';
+  rail.forEach(function(r){rh+='<a data-t="sec'+r[0]+'">'+r[1]+'</a>'});
+  h=rh+'</nav>'+h;
   h+='<div class="nav2">'+(i>0?'<a class="btn sec" href="#/c/'+C[i-1].id+'">'+t.prev+'</a>':'<span></span>')+(i<C.length-1?'<a class="btn" href="#/c/'+C[i+1].id+'">'+t.next+'</a>':'<a class="btn" href="#/project">'+t.toProject+'</a>')+'</div>';
   return h;
 }
@@ -189,6 +193,7 @@ function bindChapter(c){
   document.querySelectorAll('[data-load]').forEach(function(b){b.onclick=function(){
     var id=b.dataset.load,box=b.parentNode;
     box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'" title="YouTube video" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>'}});
+  document.querySelectorAll('.rail a').forEach(function(a){a.onclick=function(){var el=document.getElementById(a.dataset.t);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}});
   runQuiz(c,'quick');runQuiz(c,'big');
 }
 function bindHome(){
